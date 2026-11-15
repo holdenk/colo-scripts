@@ -320,6 +320,10 @@
           name: fight-health-insurance-secret
           namespace: totallylegitco
         stringData:
+          PHOENIX_API_KEY: "{{PHOENIX_API_KEY}}"
+          HUMANJUDGE_API_KEY: "{{HUMANJUDGE_API_KEY}}"
+          HUMANJUDGE_TOKEN: "{{HUMANJUDGE_TOKEN}}"
+          HUMANJUDGE_MODEL_ID: "{{HUMAN_JUDGE_MODEL_ID}}"
           TEMPORAL_HOSTNAME: "{{TEMPORAL_HOSTNAME}}"
           COFACTOR_INTRO_CONTACT: "{{COFACTOR_INTRO_CONTACT}}"
           LUNA_ROUTE_KEY: "{{LUNA_ROUTE_KEY}}"
