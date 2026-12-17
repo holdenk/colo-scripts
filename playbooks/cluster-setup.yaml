@@ -321,9 +321,25 @@
           namespace: totallylegitco
         stringData:
           PHOENIX_API_KEY: "{{PHOENIX_API_KEY}}"
-          HUMANJUDGE_API_KEY: "{{HUMANJUDGE_API_KEY}}"
-          HUMANJUDGE_TOKEN: "{{HUMANJUDGE_TOKEN}}"
-          HUMANJUDGE_MODEL_ID: "{{HUMAN_JUDGE_MODEL_ID}}"
+          # HumanJudge's model keys: the publishable key (gj_pk_) only sends
+          # drafts; the secret key (gj_sk_) also reads votes, so it is the
+          # token FHI reads with.
+          HUMANJUDGE_API_KEY: "{{HUMANJUDGE_PUBLISHABLE_KEY}}"
+          HUMANJUDGE_TOKEN: "{{HUMANJUDGE_SECRET_KEY}}"
+          HUMANJUDGE_MODEL_ID: "{{HUMANJUDGE_MODEL_ID}}"
+          # The HumanJudge hallucination arena. HUMAN_JUDGE_OAI_CALLBACK is
+          # the key the arena's models call our /ziggy/humanjudge/v1/
+          # endpoint with (off, 404, while empty); HUMANJUDGE_ARENA_ID is
+          # the arena whose public report verdicts are read from.
+          # default('') so this playbook still runs before the vault
+          # entries exist.
+          HUMAN_JUDGE_OAI_CALLBACK: "{{HUMAN_JUDGE_OAI_CALLBACK | default('')}}"
+          HUMANJUDGE_ARENA_ID: "{{HUMANJUDGE_ARENA_ID | default('')}}"
+          # Our fine-tune served by Fireworks as fhiv0.9 (external: asked
+          # only with the person's consent). Nothing registers while the
+          # key is empty.
+          FIREWORKS_API_KEY: "{{FIREWORKS_API_KEY | default('')}}"
+          FIREWORKS_FHI_MODEL: "{{FIREWORKS_FHI_MODEL | default('accounts/holden-bn0hvc7fheho/models/my-tuned-model')}}"
           TEMPORAL_HOSTNAME: "{{TEMPORAL_HOSTNAME}}"
           COFACTOR_INTRO_CONTACT: "{{COFACTOR_INTRO_CONTACT}}"
           LUNA_ROUTE_KEY: "{{LUNA_ROUTE_KEY}}"
