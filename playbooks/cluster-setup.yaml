@@ -355,8 +355,14 @@
           AZURE_ANTHROPIC_API_KEY: "{{AZURE_ANTHROPIC_API_KEY}}"
           AZURE_ANTHROPIC_MODELS: "{{AZURE_ANTHROPIC_MODELS}}"
           AZURE_ANTHROPIC_ENDPOINT: "{{AZURE_ANTHROPIC_ENDPOINT}}"
-          ALPHA_HEALTH_BACKEND_HOST: "{{ALPHA_HEALTH_BACKEND_HOST}}"
-          ALPHA_HEALTH_BACKEND_PORT: "{{ALPHA_HEALTH_BACKEND_PORT}}"
+          # fhi-local runs on plushy, through its in-cluster service. The vault's
+          # ALPHA_HEALTH_BACKEND_HOST/_PORT still name scrump, whose GPU now
+          # serves the fine-tune, so they are not used here.
+          ALPHA_HEALTH_BACKEND_HOST: "vllm-health-svc-26b.totallylegitco.svc"
+          ALPHA_HEALTH_BACKEND_PORT: "80"
+          # fhiv0.9 (our fine-tune) and its untuned base, both on scrump.
+          FINE_TUNE_HEALTH_BACKEND_HOST: "scrump.local.pigscanfly.ca"
+          FINE_TUNE_HEALTH_BACKEND_PORT: "8001"
           ALPHA_HEALTH_BACKUP_BACKEND_HOST: "{{ALPHA_HEALTH_BACKUP_BACKEND_HOST}}"
           ALPHA_HEALTH_BACKUP_BACKEND_PORT: "{{ALPHA_HEALTH_BACKUP_BACKEND_PORT}}"
           STRIPE_LIVE_SECRET_KEY: "{{FUCK_STRIPE_LIVE_SECRET_KEY}}"
@@ -380,7 +386,9 @@
           SSL: "on"
           OPENAI_API_BASE: "https://api.endpoints.anyscale.com/v1"
           OPENAI_API_KEY: "{{OPENAI_API_KEY}}"
-          OPENROTUER_API_KEY: "{{OPENROUTER_API_KEY}}"
+          # FHI's own OpenRouter key. The vault's older OPENROUTER_API_KEY is
+          # refused (401), so it is not used here.
+          OPENROUTER_API_KEY: "{{FHI_OPENROUTER_KEY}}"
           RUNPOD_API_KEY: "{{RUNPOD_API_KEY}}"
           RUNPOD_ENDPOINT: "{{RUNPOD_ENDPOINT}}"
           HEALTH_BACKEND_HOST: "{{HEALTH_BACKEND_HOST}}"
